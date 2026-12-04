@@ -1,0 +1,14 @@
+2026-12-04 00:54:12,401 [INFO] demo-orders-api: GET /health 200 OK (11ms)
+2026-12-04 00:54:15,120 [INFO] demo-orders-api: GET /api/products 200 OK (42ms)
+2026-12-04 00:54:18,902 [WARNING] demo-orders-api: Database pool acquisition slow: 890ms (threshold 500ms)
+2026-12-04 00:54:22,114 [ERROR] demo-orders-api: POST /api/orders failed with HTTP 500: TimeoutError: DB connection timed out after 2.0s
+Traceback (most recent call last):
+  File "demo-app/app/main.py", line 64, in create_order
+    result = db.execute_order_query(payload.product_id, payload.quantity)
+  File "demo-app/app/db.py", line 41, in execute_order_query
+    raise TimeoutError("DB connection timed out after 2.0s")
+TimeoutError: DB connection timed out after 2.0s
+2026-12-04 00:54:25,008 [ERROR] demo-orders-api: POST /api/orders failed with HTTP 500: TimeoutError: DB connection timed out after 2.0s
+2026-12-04 00:54:27,331 [ERROR] demo-orders-api: POST /api/orders failed with HTTP 500: TimeoutError: DB connection timed out after 2.0s
+2026-12-04 00:54:30,512 [DEBUG] host-psutil-agent: Sampled host metrics cpu=41.2% ram=64.8%
+malformed-unstructured-log-line-without-timestamp
